@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The smallest ratio of the local hyper-Wiener index of a leaf and of the hyper-centroid of a tree"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  For a vertex x of a tree let W(x) be the sum of d(d+1) over the distances d from x to all vertices. Chen, Wang and Zhang
+  asked in 2016 which tree with n vertices has the smallest value of W(w)/W(v), where w is a leaf and v is a vertex at
+  which W is smallest. This repository has a note that proves their guess for all n from 7 on. The tree is a path with one
+  more vertex that is joined to a middle vertex, and it is the only one. Two programs check the result for all trees with
+  at most 16 vertices and test every step of the proof. Not peer reviewed. The programs are under the MIT License. The
+  note and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - graph theory
+  - tree
+  - hyper-Wiener index
+  - sum of distances
+  - extremal problem

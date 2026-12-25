@@ -1,0 +1,216 @@
+% The smallest ratio of the local hyper-Wiener index of a leaf and of the hyper-centroid of a tree. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The smallest ratio of the local hyper-Wiener index of a leaf and of the hyper-centroid of a tree}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.4in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The smallest ratio of the local hyper-Wiener index]{The smallest ratio of the local hyper-Wiener index of a leaf and of the hyper-centroid of a tree}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C09, 05C05, 05C12, 05C35}
+\keywords{hyper-Wiener index, tree, leaf, hyper-centroid, sum of distances, extremal ratio}
+
+\begin{document}
+
+\begin{abstract}
+For a vertex $x$ of a tree let $W(x)$ be the sum of $d(x,y)^2+d(x,y)$ over all vertices $y$. The vertices at which $W$ is smallest form the hyper-centroid of the tree. Chen, Wang and Zhang asked in 2016
+for the smallest value of $W(w)/W(v)$, where $w$ is a leaf and $v$ is in the hyper-centroid of a tree with $n\ge7$ vertices. They asked whether it is attained if the tree consists of a
+path and one more vertex $w$ that is joined to a middle vertex of the path. We prove that this is true, and that no other tree and no other leaf attains it. The smallest value is
+$1+6/n+O(n^{-2})$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $T$ be a tree, and let $d(x,y)$ be the distance of two vertices $x$ and $y$. For a vertex $x$ let
+\[
+  W(x)=\sum_{y}\bigl(d(x,y)^2+d(x,y)\bigr),
+\]
+where the sum goes over all vertices $y$ of $T$. The sum of all numbers $W(x)$ is four times the hyper-Wiener index of $T$, which goes back to Randi\'c \cite{R}. So $W$ is a local form of this index. Chen, Wang and Zhang \cite{CWZ}
+studied it as a function of the vertex. They call the set of vertices at which $W$ is smallest the \emph{hyper-centroid} of $T$, and they asked for the extreme values of
+$W(w)/W(v)$ for a leaf $w$ and a vertex $v$ of the hyper-centroid. For the sum of the distances in place of $W$ such questions were answered by Barefoot, Entringer and Sz\'ekely \cite{BES}.
+
+Let $T_n^*$ be the tree that consists of a path with $n-1$ vertices and one more vertex $w^*$ that is joined to a middle vertex $v^*$ of the path. If the path has two middle vertices, we take one of them. Question 4.6 of \cite{CWZ} asks whether $T_n^*$ has the smallest ratio $W(w)/W(v)$ among all
+trees with $n\ge7$ vertices. The answer is yes.
+
+\begin{theorem}\label{thm:main}
+Let $T$ be a tree with $n\ge7$ vertices, let $w$ be a leaf, and let $v$ be a vertex of the hyper-centroid. Let $a=\lfloor(n-2)/2\rfloor$ and
+\[
+  \rho_n=1+\frac{3a(a+3)}{a^3+3a^2+2a+3}\ \text{ for even }n,\qquad\rho_n=1+\frac{6(a^2+4a+2)}{2a^3+9a^2+13a+12}\ \text{ for odd }n.
+\]
+Then $W(w)/W(v)\ge\rho_n$. Equality holds if and only if there is an isomorphism from $T$ to $T_n^*$ that maps $w$ to $w^*$.
+\end{theorem}
+
+For $n=7,8,9,10$ the numbers $\rho_n$ are $\frac{29}{15}$, $\frac{13}7$, $\frac{54}{31}$ and $\frac{69}{41}$, as in Table 3 of \cite{CWZ}. By \eqref{eq:eta} below, $\rho_n$ lies between $1+6/n$ and $1+6/(n-2)$. The theorem is not true for $n=6$, which was noticed in \cite{CWZ}. The path with five vertices
+and one more vertex that is joined to the second vertex of the path has the ratio $\frac{23}{11}$, and $T_6^*$ has the larger ratio $\frac{19}9$.
+
+There are two more questions in \cite{CWZ}, on the largest ratio $W(w)/W(w')$ for two leaves (Question 4.2) and on the largest ratio $W(w)/W(v)$ for a leaf and the hyper-centroid (Question 4.4). The bounds that were proposed there have been refuted in December 2026 by public
+counterexamples with $13$ and with $32$ vertices \cite{E}.
+
+\section{Another form of the inequality}
+
+Let $T$, $w$ and $v$ be as in Theorem~\ref{thm:main}, and let $u$ be the neighbor of $w$. Let $D$ be the set of all vertices except $u$ and $w$. It has $M=n-2\ge5$ elements. For $y\in D$ let $h(y)=d(u,y)$. Let $a=\lfloor M/2\rfloor$ and $b=M-a$. We use the sums
+\[
+  S(m)=\sum_{j=1}^mj(j+1)=\frac{m(m+1)(m+2)}3,\qquad t(m)=\sum_{j=1}^m(j+1)=\frac{m(m+3)}2,
+\]
+the number $q$, and the functions $g$ and $G$ with
+\[
+  q=\frac{2+S(a)+S(b)}{t(a)+t(b)},\qquad g(h)=(h+1)(h-q),\qquad G(m)=\sum_{j=1}^mg(j)=S(m)-q\,t(m).
+\]
+From these definitions we get
+\begin{gather}
+  G(a)+G(b)=-2,\label{eq:minustwo}\\
+  G(m)-m\,g(1)=\frac{m(m-1)}6\,(2m+8-3q),\label{eq:G}\\
+  3q=M+\eta\quad\text{with}\quad\eta=\frac{4a+6}{a(a+3)}\text{ if }M=2a,\quad\eta=\frac{5(a+2)}{a^2+4a+2}\text{ if }M=2a+1.\label{eq:eta}
+\end{gather}
+Both expressions for $\eta$ decrease in $a$. Since $M\ge5$, we have $0<\eta<\frac32$. We also see from \eqref{eq:eta} that $1+2/q=1+6/(M+\eta)$ is the number $\rho_n$ of Theorem~\ref{thm:main}.
+
+\begin{lemma}
+Let $\Phi=\sum_{y\in D}g(h(y))$ and $Z=\frac12(W(u)-W(v))$. The inequality $W(w)/W(v)\ge\rho_n$ is equivalent to
+\begin{equation}\label{eq:form}
+  \Phi+2\le(q+2)Z ,
+\end{equation}
+and equality in one of them means equality in the other.
+\end{lemma}
+
+\begin{proof}
+All sums are over $y\in D$, and $h=h(y)$. We have $W(u)=2+\sum h(h+1)$ and $W(w)=2+\sum(h+1)(h+2)$, so $W(w)-W(u)=2\sum(h+1)$. The inequality $W(w)/W(v)\ge1+2/q$ says $\frac q2(W(w)-W(v))\ge W(v)$. With $W(v)=W(u)-2Z$ this is
+\[
+  q\Bigl(Z+\sum(h+1)\Bigr)\ge2+\sum h(h+1)-2Z,
+\]
+and this is \eqref{eq:form}.
+\end{proof}
+
+We will need how $W$ changes along an edge $xx'$. If $V_x$ is the set of vertices that are closer to $x$ than to $x'$, and $V_{x'}$ is the set of the others, then \cite[Theorem 2.7]{CWZ}
+\begin{equation}\label{eq:edge}
+  W(x)-W(x')=2\Bigl(\sum_{y\in V_{x'}}(d(x',y)+1)-\sum_{y\in V_x}(d(x,y)+1)\Bigr),
+\end{equation}
+because $(d+1)(d+2)-d(d+1)=2(d+1)$.
+
+Let us look at $T_n^*$ with $w=w^*$. Then $u=v^*$, and $D$ consists of two paths with $a$ and $b$ vertices. So $\Phi=G(a)+G(b)=-2$. Let $x$ be the neighbor of $v^*$ in the path with $k\in\{a,b\}$ vertices. By \eqref{eq:edge} we have
+$\frac12(W(x)-W(v^*))=3+t(M-k)-\frac{k(k+1)}2$. This is positive, because $k\le a+1$, $M-k\ge a$ and $\frac{(a+1)(a+2)}2=t(a)+1$. Moreover $W(w^*)>W(v^*)$. So $W$ is larger at all neighbors of $v^*$ than at $v^*$. Since $W$ is strictly convex along every path \cite[Proposition 2.3]{CWZ}, the hyper-centroid is
+$\{v^*\}$. Hence $Z=0$, and there is equality in \eqref{eq:form}. It remains to prove \eqref{eq:form} for all $T$ and $w$, with equality only in this case.
+
+\section{A lemma on convex functions}
+
+By a \emph{branch} we mean the vertex set of a component of $T-u$ that does not contain $w$. The branches form a partition of $D$. Let $X$ be a union of branches, and let $e$ be the largest number $h(y)$ with $y\in X$. Then every number $1,\dots,e$ is equal to $h(y)$ for some $y\in X$. We call a real function
+$\varphi$ on the positive integers \emph{convex} if $\varphi(j+1)-\varphi(j)\ge\varphi(j)-\varphi(j-1)$ for all $j\ge2$.
+
+\begin{lemma}\label{lem:convex}
+Let $\varphi$ be convex, and let $X$ be a union of branches with $m\ge1$ vertices. Then
+\[
+  \sum_{y\in X}\varphi(h(y))\le\max\Bigl(m\,\varphi(1),\ \sum_{j=1}^m\varphi(j)\Bigr).
+\]
+If the left side is equal to $\sum_{j=1}^m\varphi(j)$ and larger than $m\,\varphi(1)$, then $X$ is a single branch, and it forms a path with one end adjacent to $u$.
+\end{lemma}
+
+\begin{proof}
+Since $\varphi$ is convex, $\varphi(j)\le\max(\varphi(1),\varphi(e))$ for $1\le j\le e$. If $\varphi(e)\le\varphi(1)$, then the sum is at most $m\varphi(1)$. Now let $\varphi(e)>\varphi(1)$. Then $\varphi(e)<\varphi(e+1)<\dots$ by convexity. We choose one vertex $y$ with $h(y)=j$ for every $j=1,\dots,e$. For the other $m-e$ vertices we use
+$\varphi(h(y))\le\varphi(e)$. So the sum is at most $\varphi(1)+\dots+\varphi(e)+(m-e)\varphi(e)$. This is at most $\varphi(1)+\dots+\varphi(m)$, and it is smaller if $m>e$. In the case of equality in the last statement we have $m=e$, so $X$ has exactly one vertex at every distance $1,\dots,m$ from $u$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+We prove \eqref{eq:form}. Recall that $Z\ge0$, because $W$ is smallest at $v$.
+
+\subsection*{Case 1: every branch has at most $b$ vertices}
+We show that $\Phi\le-2$, with equality only if there are two branches, which form paths with $a$ and $b$ vertices and have one end adjacent to $u$. This implies \eqref{eq:form}, and equality only for $T_n^*$ and $w=w^*$. By \eqref{eq:eta} we have $2a+8-3q\ge7-\eta>0$. Since $a\ge2$, equation \eqref{eq:G} gives $G(a)>a\,g(1)$ and
+$G(a+1)>(a+1)\,g(1)$. By Lemma~\ref{lem:convex} with $\varphi=g$ and by \eqref{eq:G}, the sum of $g(h(y))$ over a branch with $k$ vertices is at most
+\[
+  k\Bigl(g(1)+\max\bigl(0,\tfrac{k-1}6(2k+8-3q)\bigr)\Bigr).
+\]
+The factor of $k$ in this expression does not decrease if $k$ grows. For $k=a$ it is $G(a)/a$, and for $k<a$ it is smaller. So if all branches have at most $a$ vertices, then $\Phi\le\frac MaG(a)$, and equality is possible only if all branches have $a$ vertices.
+
+Let $M=2a$. Then $a=b$ and $G(a)=-1$ by \eqref{eq:minustwo}, and so $\Phi\le-2$. If there is equality, then there are two branches with $a$ vertices, and by Lemma~\ref{lem:convex} they are paths as described.
+
+Let $M=2a+1$. Then $b=a+1$. If a branch has $a+1$ vertices, then the other branches have $a$ vertices together. We use Lemma~\ref{lem:convex} for this branch and for the union of the others, and get $\Phi\le G(a+1)+G(a)=-2$, with equality only if both are paths as described. If all branches have at most $a$ vertices, then
+$\Phi\le(2+\frac1a)G(a)$. By \eqref{eq:eta} we have $q<a+1$, so $G(a+1)-G(a)=g(a+1)>0$. Now \eqref{eq:minustwo} gives $2G(a)<-2$, and $\Phi<-2$ follows.
+
+\subsection*{Case 2: there is a branch $X$ with $m\ge b+1$ vertices}
+Let $r=M-m$, so $r\le a-1$. Let $x$ be the neighbor of $u$ in $X$, and let
+\[
+  \Delta=\tfrac12\bigl(W(u)-W(x)\bigr)=\sum_{y\in X}h(y)-3-\sum_{y\in D\setminus X}(h(y)+1).
+\]
+Here we used \eqref{eq:edge}; the vertices $u$ and $w$ contribute $1$ and $2$. We have $Z\ge\Delta$, because $W(v)\le W(x)$, and we have $Z\ge0$. So $(q+2)Z\ge\lambda\Delta$ for every $\lambda$ with $0\le\lambda\le q+2$, and
+\begin{equation}\label{eq:lagrange}
+  \Phi-(q+2)Z\le\Phi-\lambda\Delta=3\lambda+\sum_{y\in X}\bigl(g(h(y))-\lambda h(y)\bigr)+\sum_{y\in D\setminus X}\bigl(g(h(y))+\lambda(h(y)+1)\bigr).
+\end{equation}
+The functions $g(h)-\lambda h$ and $g(h)+\lambda(h+1)$ are convex, and $X$ and $D\setminus X$ are unions of branches. We choose $\lambda$ and show with Lemma~\ref{lem:convex} that the right side is smaller than $-2$. Then \eqref{eq:form} holds and is strict.
+
+Let $r=0$. We take $\lambda=q+2$. The last sum in \eqref{eq:lagrange} is empty, and the right side is at most the larger one of the numbers
+\begin{align*}
+  3(q+2)+M\bigl(g(1)-q-2\bigr)&=6-3q(M-1),\\
+  3(q+2)+G(M)-(q+2)\tfrac{M(M+1)}2&=\tfrac13M(M+1)(M+2)-M(M+1)+6-q(M-1)(M+3).
+\end{align*}
+We have $q>M/3$ and $M\ge5$. So the first number is smaller than $6-20$, and the second one is smaller than $6-\frac23M(M-1)\le6-\frac{40}3$. Both are smaller than $-2$.
+
+Let $1\le r\le a-1$. We take $\lambda=\frac13(2m+8)-q$. By \eqref{eq:eta} this means $3\lambda=M-2r+8-\eta$. So $\lambda>0$, and $\lambda<q+2$ because $3(q+2)-3\lambda=2r-2+2\eta>0$. By \eqref{eq:G} and the choice of $\lambda$ we have
+\begin{align*}
+  \Bigl(G(m)-\lambda\tfrac{m(m+1)}2\Bigr)-m\bigl(g(1)-\lambda\bigr)&=\tfrac{m(m-1)}6(2m+8-3q-3\lambda)=0,\\
+  \bigl(G(r)+\lambda\,t(r)\bigr)-r\bigl(g(1)+2\lambda\bigr)&=\tfrac{r(r-1)}6(2r+8-3q+3\lambda)=\tfrac{r(r-1)}6(16-2\eta)\ge0.
+\end{align*}
+So Lemma~\ref{lem:convex}, applied to $X$ and to $D\setminus X$, shows that the right side of \eqref{eq:lagrange} is at most
+\[
+  R=3\lambda+m\bigl(g(1)-\lambda\bigr)+G(r)+\lambda\,t(r).
+\]
+We insert $m=M-r$ and the values of $\lambda$, $q$, $S(r)$ and $t(r)$. The terms with $r^3$ cancel, and we get
+\[
+  3R+6=L(r)=2r^2+5(M+2)r-3M^2+M+30-\eta\bigl((r+1)^2+M+2\bigr).
+\]
+We have $L(r+1)-L(r)=4r+2+5(M+2)-\eta(2r+3)>0$, because $\eta<\frac32$. So it is enough to show that $L(a-1)<0$. For $M=2a+1$ we get
+\[
+  L(a-1)=15-9a-\eta(a^2+2a+3)<0,
+\]
+because $a\ge2$. For $M=2a$ we have $a\ge3$ and
+\[
+  L(a-1)=22-2a-\eta(a^2+2a+2),\qquad\eta(a^2+2a+2)=\frac{(4a+6)(a^2+2a+2)}{a^2+3a}=4a+\frac{2a^2+20a+12}{a^2+3a}.
+\]
+If $a=3$, then $\eta=1$ and $L(2)=-1$. If $a\ge4$, then $L(a-1)<22-6a<0$. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\medskip
+For $M=4$ and $r=1$ the number $L(r)$ is $4$. This is the place where the proof fails for $n=6$, and the better tree with six vertices has $m=3$ and $r=1$.
+
+\section{Programs}
+
+Two programs in Python accompany this note. They need no packages, share no code and run in less than a minute. The program \file{verify.py} knows only the definitions. It computes the smallest ratio for all trees with at most $16$ vertices, and it also checks the two counterexamples of \cite{E}. The program \file{second\_check.py}
+tests all equations and inequalities between numbers in Section~\ref{sec:proof} for $5\le M\le300$ with fractions, and it tests every step of the proof for all pairs of a tree and a leaf with $7\le n\le14$ and for larger random trees. The proof does not depend on the programs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BES}
+C. A. Barefoot, R. C. Entringer, and L. A. Sz\'ekely, Extremal values for ratios of distances in trees, \emph{Discrete Appl. Math.} \textbf{80} (1997), 37-56.
+\href{https://doi.org/10.1016/S0166-218X(97)00068-1}{doi:10.1016/S0166-218X(97)00068-1}.
+
+\bibitem{CWZ}
+Y.-H. Chen, H. Wang, and X.-D. Zhang, Properties of the hyper-Wiener index as a local function, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{76} (2016), 745-760. We use the numbers of the preprint, version 1, 17 February 2017,
+\href{https://arxiv.org/abs/1702.05303v1}{arXiv:1702.05303v1}.
+
+\bibitem{E}
+ElonSG, issues 45879 and 45899 in \emph{trureturing}, GitHub repository, 19 and 20 December 2026,
+\url{https://github.com/the-omega-institute/trureturing/issues/45879}.
+
+\bibitem{R}
+M. Randi\'c, Novel molecular descriptor for structure-property studies, \emph{Chem. Phys. Lett.} \textbf{211} (1993), 478-483.
+\href{https://doi.org/10.1016/0009-2614(93)87094-J}{doi:10.1016/0009-2614(93)87094-J}.
+
+\end{thebibliography}
+
+\end{document}
